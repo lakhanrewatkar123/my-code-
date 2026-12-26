@@ -1,0 +1,1295 @@
+
+/* =================================
+   LR IPL - COMPLETE CSS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: #101827;
+    color: white;
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 90px;
+    background: #17243A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 50px;
+    border-bottom: 2px solid #f5b942;
+    gap: 20px;
+}
+
+.logo img {
+    width: 150px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-link a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-link a:hover,
+.nav-link a.active {
+    color: #f5b942;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-btn {
+    background: transparent;
+    border: none;
+    color: wheat;
+    padding: 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.login-btn {
+    background: #19B878;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #f5b942;
+    color: #101827;
+}
+
+/* =================================
+   HERO BANNER
+================================= */
+
+.hero-banner {
+    width: 95%;
+    max-width: 1200px;
+    height: 550px;
+    display: block;
+    margin: 30px auto;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* =================================
+   FIRST LIVE MATCH CENTER
+================================= */
+
+.live-match {
+    text-align: center;
+    padding: 40px 30px 60px;
+    color: white;
+}
+
+.live-match > h1 {
+    font-size: 36px;
+    color: #f5b942;
+}
+
+.live {
+    color: #19B878;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.teams {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 35px auto;
+    max-width: 700px;
+}
+
+.teams h2 {
+    font-size: 38px;
+    color: #f5b942;
+}
+
+.teams h3 {
+    color: white;
+}
+
+.teams p {
+    color: wheat;
+    margin-top: 10px;
+}
+
+.score {
+    background: #17243A;
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #f5b942;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.score h1 {
+    font-size: 55px;
+    color: #19B878;
+}
+
+.score p {
+    margin: 12px;
+    color: wheat;
+    font-size: 17px;
+}
+
+.run-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.run-buttons button {
+    background: #19B878;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.run-buttons button:hover {
+    background: #f5b942;
+    color: #101827;
+    transform: translateY(-3px);
+}
+
+.reset-btn {
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: #f5b942;
+    color: #101827;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* =================================
+   IPL TEAMS SECTION
+================================= */
+
+.teams-section {
+    padding: 60px 50px;
+    background: #101827;
+    text-align: center;
+}
+
+.teams-section h1 {
+    color: #f5b942;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.team-subtitle {
+    color: wheat;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.teams-search {
+    margin-bottom: 40px;
+}
+
+.teams-search input {
+    width: 350px;
+    max-width: 100%;
+    padding: 15px;
+    border: 2px solid #f5b942;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.team-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px;
+}
+
+.team-card {
+    background: #17243A;
+    padding: 25px 15px;
+    border-radius: 15px;
+    border: 1px solid #f5b942;
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(245,185,66,0.2);
+}
+
+.team-logo {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    background: #344563;
+}
+
+.csk { background: #f4c430; }
+.mi { background: #1769aa; }
+.rcb { background: #b71c1c; }
+.kkr { background: #512da8; }
+.srh { background: #ef6c00; }
+.rr { background: #1565c0; }
+.dc { background: #1976d2; }
+.pbks { background: #d32f2f; }
+.gt { background: #37474f; }
+.lsg { background: #0288d1; }
+
+.team-card h2 {
+    color: white;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.team-card p {
+    color: #f5b942;
+    margin-bottom: 20px;
+}
+
+.team-card button {
+    padding: 10px 18px;
+    background: #19B878;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.team-card button:hover {
+    background: #f5b942;
+    color: #101827;
+}
+
+.no-team {
+    color: #f5b942;
+    font-size: 18px;
+    grid-column: 1 / -1;
+    padding: 30px;
+}
+
+/* =================================
+   IPL POINTS TABLE
+================================= */
+
+.points-section {
+    padding: 60px 50px;
+    background: #101827;
+    text-align: center;
+    color: white;
+}
+
+.points-section h1 {
+    color: #f5b942;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.points-subtitle {
+    color: wheat;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.points-container {
+    max-width: 1100px;
+    margin: auto;
+    overflow-x: auto;
+    background: #17243A;
+    border-radius: 12px;
+    border: 1px solid #f5b942;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.points-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.points-container th {
+    background: #19B878;
+    color: white;
+    padding: 18px 15px;
+    font-size: 16px;
+}
+
+.points-container td {
+    padding: 17px 15px;
+    color: white;
+    font-size: 16px;
+    border-bottom: 1px solid #344563;
+}
+
+.points-container tbody tr:hover td {
+    background: #263852;
+    color: #f5b942;
+}
+
+.points-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =================================
+   IPL PLAYERS SECTION
+================================= */
+
+.players-section {
+    padding: 60px 50px;
+    background: #101827;
+    text-align: center;
+    color: white;
+}
+
+.players-section h1 {
+    color: #f5b942;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.players-subtitle {
+    color: wheat;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.players-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.player-card {
+    background: #17243A;
+    border: 1px solid #f5b942;
+    border-radius: 15px;
+    padding: 25px;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.player-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(245,185,66,0.2);
+}
+
+.player-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background: #263852;
+}
+
+.player-card h2 {
+    color: white;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.player-card p {
+    color: #f5b942;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.player-card span {
+    display: inline-block;
+    background: #19B878;
+    color: white;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.player-card button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #f5b942;
+    color: #101827;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.player-card button:hover {
+    background: #19B878;
+    color: white;
+}
+
+/* =================================
+   MATCH SCHEDULE SECTION
+================================= */
+
+.matches-section {
+    padding: 60px 50px;
+    background: #101827;
+    text-align: center;
+    color: white;
+}
+
+.matches-section h1 {
+    font-size: 38px;
+    color: #f5b942;
+    margin-bottom: 12px;
+}
+
+.matches-subtitle {
+    color: wheat;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.matches-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.match-card {
+    background: #17243A;
+    border: 1px solid #f5b942;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.match-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(245,185,66,0.2);
+}
+
+.match-status {
+    display: inline-block;
+    background: #19B878;
+    color: white;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.match-card h2 {
+    color: #f5b942;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.match-card h2 span {
+    color: white;
+    font-size: 18px;
+}
+
+.match-card p {
+    color: wheat;
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+.match-card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #19B878;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.match-card button:hover {
+    background: #f5b942;
+    color: #101827;
+}
+
+/* =================================
+   MATCH DETAILS POPUP
+================================= */
+
+.match-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.match-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    background: #17243A;
+    border: 2px solid #f5b942;
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.match-modal-content h2 {
+    color: #f5b942;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.match-teams {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 30px 0;
+}
+
+.match-teams h3 {
+    color: #f5b942;
+    font-size: 30px;
+}
+
+.match-teams span {
+    color: white;
+    font-weight: bold;
+}
+
+#matchInfo {
+    color: wheat;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.match-info-box {
+    background: #101827;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.match-info-box p {
+    margin: 12px 0;
+    color: wheat;
+}
+
+.close-match {
+    margin-top: 25px;
+    width: 100%;
+    padding: 13px;
+    background: #f5b942;
+    color: #101827;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.close-match:hover {
+    background: #19B878;
+    color: white;
+}
+
+/* =================================
+   SECOND LIVE SCORE CENTER
+================================= */
+
+.live-score {
+    padding: 50px 5%;
+    text-align: center;
+    background: #101827;
+    color: white;
+}
+
+.live-score h2 {
+    color: #f5b942;
+    margin-bottom: 25px;
+}
+
+.live-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    background: #17243a;
+    border: 1px solid #f5b942;
+    border-radius: 15px;
+}
+
+.live-card h3 {
+    margin: 10px;
+}
+
+.vs {
+    color: #f5b942;
+    font-weight: bold;
+}
+
+.score-board {
+    font-size: 55px;
+    color: #f5b942;
+    font-weight: bold;
+    margin: 25px;
+}
+
+.score-stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin: 25px;
+}
+
+.score-stats h4 {
+    color: #19b878;
+    margin-bottom: 8px;
+}
+
+.score-stats p {
+    font-size: 22px;
+}
+
+.live-card .run-buttons button {
+    background: #f5b942;
+    color: #101827;
+    width: 55px;
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.live-card .run-buttons button:hover {
+    background: #19b878;
+    color: white;
+}
+
+.score-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.score-actions button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    background: #e74c3c;
+}
+
+.score-actions button:last-child {
+    background: #19b878;
+}
+
+#message {
+    color: #f5b942;
+    margin-top: 20px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    background: #17243A;
+    border-top: 2px solid #f5b942;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.footer h2 {
+    color: #f5b942;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    color: wheat;
+    margin: 10px;
+    font-size: 14px;
+}
+
+/* =================================
+   GENERAL BUTTON EFFECT
+================================= */
+
+button {
+    transition: 0.3s ease;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* =================================
+   RESPONSIVE - TABLET
+================================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 15px 25px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .nav-link {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .team-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .players-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .matches-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* =================================
+   RESPONSIVE - MOBILE
+================================= */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+    }
+
+    .nav-link {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-link a {
+        font-size: 14px;
+    }
+
+    .hero-banner {
+        height: 250px;
+    }
+
+    .live-match {
+        padding: 30px 15px;
+    }
+
+    .live-match > h1 {
+        font-size: 25px;
+    }
+
+    .teams h2 {
+        font-size: 28px;
+    }
+
+    .score {
+        padding: 25px 15px;
+    }
+
+    .score h1 {
+        font-size: 40px;
+    }
+
+    .teams-section,
+    .points-section,
+    .players-section,
+    .matches-section {
+        padding: 40px 15px;
+    }
+
+    .team-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .team-card {
+        padding: 18px 10px;
+    }
+
+    .team-card h2 {
+        font-size: 14px;
+    }
+
+    .players-container,
+    .matches-container {
+        grid-template-columns: 1fr;
+    }
+
+    .player-card img {
+        height: 280px;
+    }
+
+    .teams-search input {
+        width: 100%;
+    }
+
+    .match-modal-content {
+        padding: 30px 20px;
+    }
+
+    .score-stats {
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+}
+
+
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080f20;
+    color: white;
+}
+
+.team-details-section {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.team-details-section h2 {
+    font-size: 36px;
+    color: #ffc107;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: #b8c2d6;
+    margin-bottom: 40px;
+    font-size: 16px;
+}
+
+.team-details-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px;
+}
+
+.team-card {
+    background: #14213d;
+    padding: 25px 15px;
+    border: 1px solid #283957;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    border-color: #ffc107;
+    box-shadow: 0 8px 25px rgba(255,193,7,0.15);
+}
+
+.logo-box {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 18px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.logo-box img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
+
+.logo-fallback {
+    display: none;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: #172554;
+}
+
+.team-card h3 {
+    font-size: 16px;
+    min-height: 40px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.team-card button {
+    padding: 10px 20px;
+    background: #ffc107;
+    color: #111827;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.team-card button:hover {
+    background: #ffdb70;
+}
+
+.team-info {
+    margin-top: 40px;
+    padding: 30px;
+    background: #14213d;
+    border: 1px solid #283957;
+    border-radius: 15px;
+}
+
+.team-info h2 {
+    color: #ffc107;
+    margin-bottom: 15px;
+}
+
+.team-info p {
+    color: #d1d5db;
+    line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+    .team-details-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .team-details-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .team-card {
+        padding: 15px 8px;
+    }
+
+    .logo-box {
+        width: 90px;
+        height: 90px;
+    }
+
+    .team-card h3 {
+        font-size: 13px;
+    }
+}
+
+
+
+/* =================================
+   LR IPL PLAYER AUCTION SECTION
+================================= */
+
+.auction-section {
+    padding: 70px 5%;
+    background: #080f20;
+    color: white;
+    text-align: center;
+}
+
+.auction-section h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #ffc107;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.auction-subtitle {
+    color: #aab6cc;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+/* SEARCH AND FILTER */
+
+.auction-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.auction-search input,
+.auction-search select {
+    width: 230px;
+    padding: 14px 16px;
+    background: #14213d;
+    border: 1px solid #334766;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.auction-search input::placeholder {
+    color: #9ca3af;
+}
+
+.auction-search input:focus,
+.auction-search select:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 8px rgba(255,193,7,0.3);
+}
+
+.auction-search select {
+    cursor: pointer;
+}
+
+.auction-search select option {
+    background: #14213d;
+    color: white;
+}
+
+/* PLAYER GRID */
+
+.auction-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* PLAYER CARD */
+
+.player-card {
+    position: relative;
+    background: linear-gradient(145deg, #172746, #101b31);
+    border: 1px solid #293d5d;
+    border-radius: 16px;
+    padding: 28px 18px;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    cursor: pointer;
+}
+
+.player-card:hover {
+    transform: translateY(-10px);
+    border-color: #ffc107;
+    box-shadow: 0 12px 30px rgba(255,193,7,0.15);
+}
+
+/* PLAYER INITIALS */
+
+.player-image {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #ffc107, #ff6b00);
+    color: #111827;
+    font-size: 30px;
+    font-weight: 900;
+    border: 4px solid rgba(255,255,255,0.15);
+    box-shadow: 0 5px 18px rgba(255,193,7,0.2);
+}
+
+/* PLAYER NAME */
+
+.player-card h3 {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* PLAYER INFORMATION */
+
+.player-card p {
+    color: #b8c5da;
+    font-size: 14px;
+    margin: 9px 0;
+}
+
+/* PLAYER PRICE */
+
+.player-card h4 {
+    color: #ffc107;
+    font-size: 21px;
+    margin: 18px 0;
+    font-weight: 800;
+}
+
+/* SOLD STATUS */
+
+.sold {
+    display: inline-block;
+    padding: 8px 24px;
+    background: rgba(34,197,94,0.15);
+    color: #4ade80;
+    border: 1px solid #22c55e;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* NO PLAYER FOUND */
+
+.no-player {
+    color: #ffc107;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 35px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+    .auction-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .auction-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .auction-section {
+        padding: 50px 3%;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .auction-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auction-section h2 {
+        font-size: 27px;
+    }
+
+    .auction-search {
+        flex-direction: column;
+    }
+
+    .auction-search input,
+    .auction-search select {
+        width: 100%;
+    }
+
+    .player-card {
+        padding: 25px 15px;
+    }
+
+}
