@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LR IPL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://static.vecteezy.com/system/resources/previews/017/192/920/large_2x/lr-logo-design-swoosh-letter-lr-logo-design-vector.jpg" alt="LR IPL logo">
+        </div>
+
+        <ul class="nav-link">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#teams">Teams</a></li>
+            <li><a href="#">Matches</a></li>
+            <li><a href="#">Points Table</a></li>
+            <li><a href="#">Players</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="search-btn">🔍</button>
+            <button class="login-btn">Login</button>
+        </div>
+    </nav>
+</header>
+
+<img src="https://d16f573ilcot6q.cloudfront.net/wp-content/uploads/2024/04/MI-vs-CSK.jpg"
+     alt="IPL match Banner" class="hero-banner">
+
+<div class="live-match">
+    <h1>🏏 LIVE MATCH CENTER</h1>
+    <p class="live">LIVE MATCH DEMO</p>
+
+    <div class="teams">
+        <div>
+            <h2>MI</h2>
+            <p>Mumbai Indians</p>
+        </div>
+
+        <h3>VS</h3>
+
+        <div>
+            <h2>CSK</h2>
+            <p>Chennai Super Kings</p>
+        </div>
+    </div>
+
+    <div class="score">
+        <h1 id="runs">0/0</h1>
+        <p>Overs: <span id="Overs">0.0</span></p>
+        <p>Run Rate: <span id="rate">0.00</span></p>
+    </div>
+
+    <div class="run-buttons">
+        <button onclick="addruns(0)">0</button>
+        <button onclick="addruns(1)">1</button>
+        <button onclick="addruns(2)">2</button>
+        <button onclick="addruns(3)">3</button>
+        <button onclick="addruns(4)">4</button>
+        <button onclick="addruns(5)">5</button>
+        <button onclick="addruns(6)">6</button>
+        <button onclick="addwicket()">W</button>
+    </div>
+
+    <button class="reset-btn" onclick="resetscore()">Reset Score</button>
+</div>
+
+<section class="teams-section" id="teams">
+    <h1>IPL TEAMS</h1>
+    <p class="team-subtitle">Meet ALL 10 IPL teams</p>
+
+    <div class="teams-search">
+        <input type="text" id="teamSearch"
+               placeholder="Search IPL Team..."
+               oninput="searchteams()">
+    </div>
+
+    <div class="team-container" id="teamContainer">
+
+        <div class="team-card">
+            <div class="team-logo csk">CSK</div>
+            <h2>Chennai Super Kings</h2>
+            <p>Yellow Army</p>
+            <button onclick="showteam('Chennai Super Kings')">View Team</button>
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo mi">MI</div>
+            <h2>Mumbai Indians</h2>
+            <p>One Family</p>
+            <button onclick="showteam('Mumbai Indians')">View Team</button>
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo rcb">RCB</div>
+            <h2>Royal Challengers Bengaluru</h2>
+            <p>Play Bold</p>
+            <button onclick="showteam('Royal Challengers Bengaluru')">View Team</button>
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo kkr">KKR</div>
+            <h2>Kolkata Knight Riders</h2>
+            <p>Korbo Lorbo Jeetbo</p>
+            <button onclick="showteam('Kolkata Knight Riders')">View Team</button>
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo srh">SRH</div>
+            <h2>Sunrisers Hyderabad</h2>
+            <p>Orange Army</p>
+            <button onclick="showteam('Sunrisers Hyderabad')">View Team</button>
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo rr">RR</div>
+            <h2>Rajasthan Royals</h2>
+            <p>Halla Bol</p>
+            <button onclick="showteam('Rajasthan Royals')">View Team</button>
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo dc">DC</div>
+            <h2>Delhi Capitals</h2>
+            <p>Roar Macha</p>
+            <button onclick="showteam('Delhi Capitals')">View Team</button>
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo pbks">PBKS</div>
+            <h2>Punjab Kings</h2>
+            <p>Sadda Punjab</p>
+            <button onclick="showteam('Punjab Kings')">View Team</button>
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo gt">GT</div>
+            <h2>Gujarat Titans</h2>
+            <p>Aava De</p>
+            <button onclick="showteam('Gujarat Titans')">View Team</button>
+        </div>
+
+        <div class="team-card">
+            <div class="team-logo lsg">LSG</div>
+            <h2>Lucknow Super Giants</h2>
+            <p>Ab Apni Baari Hai</p>
+            <button onclick="showteam('Lucknow Super Giants')">View Team</button>
+        </div>
+
+    </div>
+</section>
+
+
+
+<section class="points-section" id="points">
+
+    <h1>IPL POINTS TABLE</h1>
+
+    <p class="points-subtitle">IPL Tournament Standings</p>
+
+    <div class="points-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>POS</th>
+                    <th>TEAM</th>
+                    <th>M</th>
+                    <th>W</th>
+                    <th>L</th>
+                    <th>PTS</th>
+                    <th>NRR</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>1</td>
+                    <td>CSK</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0.00</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>MI</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0.00</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>RCB</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0.00</td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>KKR</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0.00</td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>SRH</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0.00</td>
+                </tr>
+
+                <tr>
+                    <td>6</td>
+                    <td>RR</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0.00</td>
+                </tr>
+
+                <tr>
+                    <td>7</td>
+                    <td>DC</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0.00</td>
+                </tr>
+
+                <tr>
+                    <td>8</td>
+                    <td>PBKS</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0.00</td>
+                </tr>
+
+                <tr>
+                    <td>9</td>
+                    <td>GT</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0.00</td>
+                </tr>
+
+                <tr>
+                    <td>10</td>
+                    <td>LSG</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0.00</td>
+                </tr>
+
+                
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+<!-- IPL PLAYERS SECTION -->
+
+<section class="players-section" id="players">
+
+    <h1>IPL PLAYERS</h1>
+
+    <p class="players-subtitle">Meet Your Favourite IPL Players</p>
+
+    <div class="players-container">
+
+        <!-- Player 1 -->
+        <div class="player-card">
+            <img src="https://i.pinimg.com/736x/ab/a6/ba/aba6ba9296674652ca2e5936e9a321a1.jpg" alt="Virat Kohli">
+            <h2>Virat Kohli</h2>
+            <p>Royal Challengers Bengaluru</p>
+            <span>Batsman</span>
+            <button onclick="showplayer('Virat Kohli')">View Player</button>
+        </div>
+
+        <!-- Player 2 -->
+        <div class="player-card">
+            <img src="https://cdn3.wionews.com/prod/wion/images/2026/20261127/image-1795782910269.jpg?imwidth=1200&imheight=900" alt="Rohit Sharma">
+            <h2>Rohit Sharma</h2>
+            <p>Mumbai Indians</p>
+            <span>Batsman</span>
+            <button onclick="showplayer('Rohit Sharma')">View Player</button>
+        </div>
+
+        <!-- Player 3 -->
+        <div class="player-card">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.VakGTvleZvT2AhVPWOciAwAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="MS Dhoni">
+            <h2>MS Dhoni</h2>
+            <p>Chennai Super Kings</p>
+            <span>Wicket Keeper</span>
+            <button onclick="showplayer('MS Dhoni')">View Player</button>
+        </div>
+
+        <!-- Player 4 -->
+        <div class="player-card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.FmTGLJVShDO4wuyOhfmTjwHaFE?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Hardik Pandya">
+            <h2>Hardik Pandya</h2>
+            <p>Mumbai Indians</p>
+            <span>All-Rounder</span>
+            <button onclick="showplayer('Hardik Pandya')">View Player</button>
+        </div>
+
+        <!-- Player 5 -->
+        <div class="player-card">
+            <img src="https://bsmedia.business-standard.com/_media/bs/img/article/2025-12/09/thumb/featurecrop/1200X630/1765294436-9188.jpg" alt="Jasprit Bumrah">
+            <h2>Jasprit Bumrah</h2>
+            <p>Mumbai Indians</p>
+            <span>Bowler</span>
+            <button onclick="showplayer('Jasprit Bumrah')">View Player</button>
+        </div>
+
+        <!-- Player 6 -->
+        <div class="player-card">
+            <img src="https://bsmedia.business-standard.com/_media/bs/img/article/2025-04/10/full/1744290389-7726.jpg" alt="Ruturaj Gaikwad">
+            <h2>Ruturaj Gaikwad</h2>
+            <p>Chennai Super Kings</p>
+            <span>Batsman</span>
+            <button onclick="showplayer('Ruturaj Gaikwad')">View Player</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="matches-section" id="matches">
+
+    <h1>IPL MATCH SCHEDULE</h1>
+    <p class="matches-subtitle">All 10 Teams Match Center</p>
+
+    <div class="matches-container" id="matchesContainer">
+
+        <div class="match-card">
+            <span class="match-status">UPCOMING</span>
+            <h2>CSK <span>VS</span> MI</h2>
+            <p>Chennai vs Mumbai</p>
+            <p>📅 28 March 2027</p>
+            <p>🕒 7:30 PM</p>
+            <p>🏟️ Chennai</p>
+            <button onclick="viewMatch('CSK','MI')">View Match</button>
+        </div>
+
+        <div class="match-card">
+            <span class="match-status">UPCOMING</span>
+            <h2>RCB <span>VS</span> SRH</h2>
+            <p>Bengaluru vs Hyderabad</p>
+            <p>📅 29 March 2027</p>
+            <p>🕒 7:30 PM</p>
+            <p>🏟️ Bengaluru</p>
+            <button onclick="viewMatch('RCB','SRH')">View Match</button>
+        </div>
+
+        <div class="match-card">
+            <span class="match-status">UPCOMING</span>
+            <h2>KKR <span>VS</span> RR</h2>
+            <p>Kolkata vs Rajasthan</p>
+            <p>📅 30 March 2027</p>
+            <p>🕒 7:30 PM</p>
+            <p>🏟️ Kolkata</p>
+            <button onclick="viewMatch('KKR','RR')">View Match</button>
+        </div>
+
+        <div class="match-card">
+            <span class="match-status">UPCOMING</span>
+            <h2>GT <span>VS</span> PBKS</h2>
+            <p>Gujarat vs Punjab</p>
+            <p>📅 31 March 2027</p>
+            <p>🕒 7:30 PM</p>
+            <p>🏟️ Ahmedabad</p>
+            <button onclick="viewMatch('GT','PBKS')">View Match</button>
+        </div>
+
+        <div class="match-card">
+            <span class="match-status">UPCOMING</span>
+            <h2>DC <span>VS</span> LSG</h2>
+            <p>Delhi vs Lucknow</p>
+            <p>📅 1 April 2027</p>
+            <p>🕒 7:30 PM</p>
+            <p>🏟️ Delhi</p>
+            <button onclick="viewMatch('DC','LSG')">View Match</button>
+        </div>
+
+        <div class="match-card">
+            <span class="match-status">UPCOMING</span>
+            <h2>MI <span>VS</span> RCB</h2>
+            <p>Mumbai vs Bengaluru</p>
+            <p>📅 2 April 2027</p>
+            <p>🕒 7:30 PM</p>
+            <p>🏟️ Mumbai</p>
+            <button onclick="viewMatch('MI','RCB')">View Match</button>
+        </div>
+
+        <div class="match-card">
+            <span class="match-status">UPCOMING</span>
+            <h2>CSK <span>VS</span> KKR</h2>
+            <p>Chennai vs Kolkata</p>
+            <p>📅 3 April 2027</p>
+            <p>🕒 7:30 PM</p>
+            <p>🏟️ Chennai</p>
+            <button onclick="viewMatch('CSK','KKR')">View Match</button>
+        </div>
+
+        <div class="match-card">
+            <span class="match-status">UPCOMING</span>
+            <h2>RR <span>VS</span> GT</h2>
+            <p>Rajasthan vs Gujarat</p>
+            <p>📅 4 April 2027</p>
+            <p>🕒 7:30 PM</p>
+            <p>🏟️ Jaipur</p>
+            <button onclick="viewMatch('RR','GT')">View Match</button>
+        </div>
+
+        <div class="match-card">
+            <span class="match-status">UPCOMING</span>
+            <h2>PBKS <span>VS</span> DC</h2>
+            <p>Punjab vs Delhi</p>
+            <p>📅 5 April 2027</p>
+            <p>🕒 7:30 PM</p>
+            <p>🏟️ New Chandigarh</p>
+            <button onclick="viewMatch('PBKS','DC')">View Match</button>
+        </div>
+
+        <div class="match-card">
+            <span class="match-status">UPCOMING</span>
+            <h2>SRH <span>VS</span> LSG</h2>
+            <p>Hyderabad vs Lucknow</p>
+            <p>📅 6 April 2027</p>
+            <p>🕒 7:30 PM</p>
+            <p>🏟️ Hyderabad</p>
+            <button onclick="viewMatch('SRH','LSG')">View Match</button>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+<!-- Match Details Popup -->
+<div class="match-modal" id="matchModal">
+    <div class="match-modal-content">
+
+        <button class="close-btn" onclick="closeMatch()">
+            &times;
+        </button>
+
+        <h2>LR IPL Match Center</h2>
+
+        <div class="match-teams">
+            <h3 id="teamOne">CSK</h3>
+            <span>VS</span>
+            <h3 id="teamTwo">MI</h3>
+        </div>
+
+        <p id="matchInfo">Match Details</p>
+
+        <div class="match-info-box">
+            <p><strong>Match:</strong> <span id="matchNumber">01</span></p>
+            <p><strong>Status:</strong> Upcoming</p>
+            <p><strong>Venue:</strong> IPL Stadium</p>
+        </div>
+
+        <button class="close-match" onclick="closeMatch()">
+            Close Match
+        </button>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+<section class="team-details-section" id="team-details">
+
+    <h2>IPL TEAMS</h2>
+    <p class="section-subtitle">Explore Your Favourite IPL Team</p>
+
+    <div class="team-details-container">
+
+        <div class="team-card" onclick="showTeamDetails('CSK')">
+            <div class="logo-box">
+                <img src="https://documents.iplt20.com/ipl/CSK/logos/Logooutline/CSKoutline.png"
+                alt="CSK" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <span class="logo-fallback">CSK</span>
+            </div>
+            <h3>Chennai Super Kings</h3>
+            <button>View Details</button>
+        </div>
+
+        <div class="team-card" onclick="showTeamDetails('MI')">
+            <div class="logo-box">
+                <img src="https://documents.iplt20.com/ipl/MI/Logos/Logooutline/MIoutline.png"
+                alt="MI" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <span class="logo-fallback">MI</span>
+            </div>
+            <h3>Mumbai Indians</h3>
+            <button>View Details</button>
+        </div>
+
+        <div class="team-card" onclick="showTeamDetails('RCB')">
+            <div class="logo-box">
+                <img src="https://documents.iplt20.com/ipl/RCB/Logos/Logooutline/RCBoutline.png"
+                alt="RCB" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <span class="logo-fallback">RCB</span>
+            </div>
+            <h3>Royal Challengers Bengaluru</h3>
+            <button>View Details</button>
+        </div>
+
+        <div class="team-card" onclick="showTeamDetails('KKR')">
+            <div class="logo-box">
+                <img src="https://documents.iplt20.com/ipl/KKR/Logos/Logooutline/KKRoutline.png"
+                alt="KKR" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <span class="logo-fallback">KKR</span>
+            </div>
+            <h3>Kolkata Knight Riders</h3>
+            <button>View Details</button>
+        </div>
+
+        <div class="team-card" onclick="showTeamDetails('SRH')">
+            <div class="logo-box">
+                <img src="https://documents.iplt20.com/ipl/SRH/Logos/Logooutline/SRHoutline.png"
+                alt="SRH" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <span class="logo-fallback">SRH</span>
+            </div>
+            <h3>Sunrisers Hyderabad</h3>
+            <button>View Details</button>
+        </div>
+
+        <div class="team-card" onclick="showTeamDetails('RR')">
+            <div class="logo-box">
+                <img src="https://1000logos.net/wp-content/uploads/2024/03/Rajasthan-Royals-Logo-768x432.png"
+                alt="RR" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <span class="logo-fallback">RR</span>
+            </div>
+            <h3>Rajasthan Royals</h3>
+            <button>View Details</button>
+        </div>
+
+        <div class="team-card" onclick="showTeamDetails('DC')">
+            <div class="logo-box">
+                <img src="https://documents.iplt20.com/ipl/DC/Logos/LogoOutline/DCoutline.png"
+                alt="DC" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <span class="logo-fallback">DC</span>
+            </div>
+            <h3>Delhi Capitals</h3>
+            <button>View Details</button>
+        </div>
+
+        <div class="team-card" onclick="showTeamDetails('PBKS')">
+            <div class="logo-box">
+                <img src="https://documents.iplt20.com/ipl/PBKS/Logos/Logooutline/PBKSoutline.png"
+                alt="PBKS" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <span class="logo-fallback">PBKS</span>
+            </div>
+            <h3>Punjab Kings</h3>
+            <button>View Details</button>
+        </div>
+
+        <div class="team-card" onclick="showTeamDetails('GT')">
+            <div class="logo-box">
+                <img src="https://documents.iplt20.com/ipl/GT/Logos/Logooutline/GToutline.png"
+                alt="GT" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <span class="logo-fallback">GT</span>
+            </div>
+            <h3>Gujarat Titans</h3>
+            <button>View Details</button>
+        </div>
+
+        <div class="team-card" onclick="showTeamDetails('LSG')">
+            <div class="logo-box">
+                <img src="https://documents.iplt20.com/ipl/LSG/Logos/Logooutline/LSGoutline.png"
+                alt="LSG" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <span class="logo-fallback">LSG</span>
+            </div>
+            <h3>Lucknow Super Giants</h3>
+            <button>View Details</button>
+        </div>
+
+    </div>
+
+    <div id="teamInfo" class="team-info">
+        <h2>Select Your Team</h2>
+        <p>Click on View Details to see team information.</p>
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="auction-section" id="auction">
+
+    <h2>IPL PLAYER AUCTION</h2>
+    <p class="auction-subtitle">Explore All 10 IPL Teams Players</p>
+
+    <div class="auction-search">
+        <input type="text" id="playerSearch"
+            placeholder="Search Player Name...">
+
+        <select id="roleFilter">
+            <option value="All">All Roles</option>
+            <option value="Batsman">Batsman</option>
+            <option value="Bowler">Bowler</option>
+            <option value="All-rounder">All-rounder</option>
+            <option value="Wicketkeeper">Wicketkeeper</option>
+        </select>
+
+        <select id="teamFilter">
+            <option value="All">All Teams</option>
+            <option value="CSK">CSK</option>
+            <option value="MI">MI</option>
+            <option value="RCB">RCB</option>
+            <option value="KKR">KKR</option>
+            <option value="SRH">SRH</option>
+            <option value="RR">RR</option>
+            <option value="DC">DC</option>
+            <option value="PBKS">PBKS</option>
+            <option value="GT">GT</option>
+            <option value="LSG">LSG</option>
+        </select>
+    </div>
+
+    <div class="auction-container" id="auctionContainer">
+
+        <!-- CSK -->
+        <div class="player-card" data-team="CSK">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/102.png" alt="Ruturaj Gaikwad">
+            <h3>Ruturaj Gaikwad</h3>
+            <p>Team: CSK</p><p>Role: Batsman</p>
+            <h4>₹18 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        
+
+        <!-- MI -->
+        <div class="player-card" data-team="MI">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/6.png" alt="Rohit Sharma">
+            <h3>Rohit Sharma</h3>
+            <p>Team: MI</p><p>Role: Batsman</p>
+            <h4>₹16.30 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <div class="player-card" data-team="MI">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/9.png" alt="Jasprit Bumrah">
+            <h3>Jasprit Bumrah</h3>
+            <p>Team: MI</p><p>Role: Bowler</p>
+            <h4>₹18 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <!-- RCB -->
+        <div class="player-card" data-team="RCB">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/2.png" alt="Virat Kohli">
+            <h3>Virat Kohli</h3>
+            <p>Team: RCB</p><p>Role: Batsman</p>
+            <h4>₹21 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <div class="player-card" data-team="RCB">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/597.png" alt="Rajat Patidar">
+            <h3>Rajat Patidar</h3>
+            <p>Team: RCB</p><p>Role: Batsman</p>
+            <h4>₹11 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <!-- KKR -->
+        <div class="player-card" data-team="KKR">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/156.png" alt="Sunil Narine">
+            <h3>Sunil Narine</h3>
+            <p>Team: KKR</p><p>Role: All-rounder</p>
+            <h4>₹12 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <div class="player-card" data-team="KKR">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/152.png" alt="Rinku Singh">
+            <h3>Rinku Singh</h3>
+            <p>Team: KKR</p><p>Role: Batsman</p>
+            <h4>₹13 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <!-- SRH -->
+        <div class="player-card" data-team="SRH">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/33.png" alt="Pat Cummins">
+            <h3>Pat Cummins</h3>
+            <p>Team: SRH</p><p>Role: All-rounder</p>
+            <h4>₹18 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+       
+
+        <!-- RR -->
+        <div class="player-card" data-team="RR">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/533.png" alt="Yashasvi Jaiswal">
+            <h3>Yashasvi Jaiswal</h3>
+            <p>Team: RR</p><p>Role: Batsman</p>
+            <h4>₹18 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <div class="player-card" data-team="RR">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/190.png" alt="Sanju Samson">
+            <h3>Sanju Samson</h3>
+            <p>Team: RR</p><p>Role: Wicketkeeper</p>
+            <h4>₹18 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        
+        <div class="player-card" data-team="DC">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/111.png" alt="Axar Patel">
+            <h3>Axar Patel</h3>
+            <p>Team: DC</p><p>Role: All-rounder</p>
+            <h4>₹16.50 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <!-- PBKS -->
+        <div class="player-card" data-team="PBKS">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/156.png" alt="Shreyas Iyer">
+            <h3>Shreyas Iyer</h3>
+            <p>Team: PBKS</p><p>Role: Batsman</p>
+            <h4>₹26.75 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <div class="player-card" data-team="PBKS">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/125.png" alt="Arshdeep Singh">
+            <h3>Arshdeep Singh</h3>
+            <p>Team: PBKS</p><p>Role: Bowler</p>
+            <h4>₹18 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <!-- GT -->
+        <div class="player-card" data-team="GT">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/62.png" alt="Shubman Gill">
+            <h3>Shubman Gill</h3>
+            <p>Team: GT</p><p>Role: Batsman</p>
+            <h4>₹16.50 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <div class="player-card" data-team="GT">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/218.png" alt="Rashid Khan">
+            <h3>Rashid Khan</h3>
+            <p>Team: GT</p><p>Role: Bowler</p>
+            <h4>₹18 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <!-- LSG -->
+        <div class="player-card" data-team="LSG">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/170.png" alt="Nicholas Pooran">
+            <h3>Nicholas Pooran</h3>
+            <p>Team: LSG</p><p>Role: Wicketkeeper</p>
+            <h4>₹21 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+        <div class="player-card" data-team="LSG">
+            <img class="player-image" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/583.png" alt="Mayank Yadav">
+            <h3>Mayank Yadav</h3>
+            <p>Team: LSG</p><p>Role: Bowler</p>
+            <h4>₹11 Crore</h4><span class="sold">SOLD</span>
+        </div>
+
+    </div>
+
+    <p id="noPlayer" class="no-player" style="display:none;">
+        No Player Found!
+    </p>
+
+</section>
+
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
